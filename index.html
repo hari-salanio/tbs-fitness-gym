@@ -73,39 +73,48 @@
   .section-title { font-size: 30px; font-weight: 800; text-align: center; margin-bottom: 44px; }
 
   /* ---- About ---- */
-  .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .about-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .about-card { background: var(--card); border: 1px solid #241d19; border-radius: 14px; padding: 26px; }
   .about-card .icon { font-size: 28px; margin-bottom: 12px; }
   .about-card h3 { font-size: 16px; margin-bottom: 8px; }
   .about-card p { color: #a8998a; font-size: 14px; }
 
-  /* ---- Plans ---- */
-  .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .plan-card {
-    background: var(--card); border: 1px solid #241d19; border-radius: 16px;
-    padding: 32px 26px; text-align: center; position: relative;
+  /* ---- Pricing ---- */
+  .pricing-note {
+    text-align: center; color: var(--accent-warm); font-size: 14px; font-weight: 600;
+    margin-bottom: 34px;
   }
-  .plan-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 20px 60px rgba(226,64,28,0.15); }
-  .plan-card .badge {
-    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .pricing-card {
+    background: var(--card); border: 1px solid #241d19; border-radius: 16px;
+    padding: 30px 28px; position: relative;
+  }
+  .pricing-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 20px 60px rgba(226,64,28,0.15); }
+  .pricing-card .badge {
+    position: absolute; top: -12px; left: 28px;
     background: var(--accent); color: white; font-size: 11px; font-weight: 700;
     padding: 4px 14px; border-radius: 999px; letter-spacing: 0.5px;
   }
-  .plan-card h3 { font-size: 15px; color: var(--accent-warm); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
-  .plan-card .price { font-size: 38px; font-weight: 800; margin-bottom: 4px; }
-  .plan-card .price small { font-size: 14px; font-weight: 400; color: #a8998a; }
-  .plan-card ul { list-style: none; margin: 22px 0 26px; text-align: left; }
-  .plan-card ul li { color: #cbb99f; font-size: 14px; padding: 7px 0; border-bottom: 1px solid #201a17; }
-  .plan-card ul li:before { content: "✓ "; color: var(--accent-warm); font-weight: 700; }
+  .pricing-card h3 { font-size: 16px; color: var(--accent-warm); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; }
+  .rate-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 0; border-bottom: 1px solid #201a17; font-size: 14px;
+  }
+  .rate-row:last-child { border-bottom: none; }
+  .rate-row .rate-label { color: #cbb99f; }
+  .rate-row .rate-price { font-weight: 700; font-size: 16px; }
+  .rate-row .rate-price small { font-size: 12px; font-weight: 400; color: #a8998a; }
+  .plans-cta { text-align: center; margin-top: 34px; }
 
   /* ---- Gallery ---- */
   .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .gallery-grid div {
+  .gallery-grid div, .gallery-grid img {
     aspect-ratio: 4/3; border-radius: 12px;
     background: linear-gradient(135deg, #201613, #0f0c0b);
     border: 1px solid #241d19;
     display: flex; align-items: center; justify-content: center;
     color: #4a3f38; font-size: 13px;
+    width: 100%; height: 100%; object-fit: cover;
   }
 
   /* ---- Contact ---- */
@@ -116,8 +125,9 @@
   .map-placeholder {
     background: var(--card); border: 1px solid #241d19; border-radius: 14px;
     height: 280px; display: flex; align-items: center; justify-content: center;
-    color: #4a3f38; font-size: 14px;
+    color: #4a3f38; font-size: 14px; overflow: hidden;
   }
+  .map-placeholder iframe { width: 100%; height: 100%; border: 0; }
 
   footer {
     border-top: 1px solid #241d19; padding: 30px 24px; text-align: center;
@@ -126,7 +136,8 @@
 
   @media (max-width: 800px) {
     .nav-links { display: none; }
-    .about-grid, .plans-grid, .gallery-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid, .gallery-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
     .hero h1 { font-size: 32px; }
   }
@@ -153,7 +164,7 @@
 <section class="hero">
   <img class="logo" src="/assets/tbs_logo.jpg" alt="The Body Studio logo">
   <h1>Train Different at <span>The Body Studio</span></h1>
-  <p>A black-and-grey, artificial-turf-floored gym with warm lighting and serious equipment. Fitness that feels like home, results that feel like work.</p>
+  <p>Where STRENGTH meets COMMUNITY</p>
   <div class="hero-btns">
     <a href="#plans" class="btn-primary">See Membership Plans</a>
     <a href="#contact" class="btn-secondary">Visit the Gym</a>
@@ -162,18 +173,23 @@
 
 <section id="about">
   <div class="wrap">
-    <div class="section-label">Why Train Here</div>
+    <div class="section-label">Why Train Here?</div>
     <div class="section-title">Built Different</div>
     <div class="about-grid">
       <div class="about-card">
         <div class="icon">🏋️</div>
         <h3>Full Equipment</h3>
-        <p>Everything from free weights to machines, set up for serious training, not just a checkbox gym.</p>
+        <p>Everything from free weights to machines, olympic grade and state of the art equipment.</p>
       </div>
       <div class="about-card">
         <div class="icon">🌟</div>
         <h3>Cozy Atmosphere</h3>
-        <p>Warm lighting, artificial turf flooring, and a black-and-grey interior built to feel focused, not sterile.</p>
+        <p>Warm lighting and a black-and-grey interior built to feel focused.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🤝</div>
+        <h3>Community</h3>
+        <p>A tight-knit group of members who train together, push each other, and actually know your name.</p>
       </div>
       <div class="about-card">
         <div class="icon">🔒</div>
@@ -187,41 +203,55 @@
 <section id="plans">
   <div class="wrap">
     <div class="section-label">Membership</div>
-    <div class="section-title">Simple, Fair Pricing</div>
-    <div class="plans-grid">
-      <div class="plan-card">
-        <h3>Day Pass</h3>
-        <div class="price">₱100 <small>/ visit</small></div>
-        <ul>
-          <li>Full gym access</li>
-          <li>No commitment</li>
-          <li>Great for trying us out</li>
-        </ul>
-        <a href="#contact" class="btn-secondary" style="width:100%; display:block;">Get Started</a>
+    <div class="section-title">Rates</div>
+    <p class="pricing-note">Yearly Membership Registration — ₱200</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card featured">
+        <div class="badge">Members</div>
+        <h3>Member Rates</h3>
+        <div class="rate-row">
+          <span class="rate-label">Monthly — Regular</span>
+          <span class="rate-price">₱900 <small>/ mo</small></span>
+        </div>
+        <div class="rate-row">
+          <span class="rate-label">Monthly — Student</span>
+          <span class="rate-price">₱750 <small>/ mo</small></span>
+        </div>
+        <div class="rate-row">
+          <span class="rate-label">Daily Session — Regular</span>
+          <span class="rate-price">₱80 <small>/ visit</small></span>
+        </div>
+        <div class="rate-row">
+          <span class="rate-label">Daily Session — Student</span>
+          <span class="rate-price">₱70 <small>/ visit</small></span>
+        </div>
       </div>
-      <div class="plan-card featured">
-        <div class="badge">Most Popular</div>
-        <h3>Monthly</h3>
-        <div class="price">₱800 <small>/ month</small></div>
-        <ul>
-          <li>Full gym access</li>
-          <li>Face-scan entry enrollment</li>
-          <li>Cancel anytime</li>
-        </ul>
-        <a href="#contact" class="btn-primary" style="width:100%; display:block;">Get Started</a>
-      </div>
-      <div class="plan-card">
-        <h3>Quarterly</h3>
-        <div class="price">₱2,100 <small>/ 3 months</small></div>
-        <ul>
-          <li>Full gym access</li>
-          <li>Face-scan entry enrollment</li>
-          <li>Best value per month</li>
-        </ul>
-        <a href="#contact" class="btn-secondary" style="width:100%; display:block;">Get Started</a>
+
+      <div class="pricing-card">
+        <h3>Non-Member Rates</h3>
+        <div class="rate-row">
+          <span class="rate-label">Monthly — Regular</span>
+          <span class="rate-price">₱1,000 <small>/ mo</small></span>
+        </div>
+        <div class="rate-row">
+          <span class="rate-label">Monthly — Student</span>
+          <span class="rate-price">₱850 <small>/ mo</small></span>
+        </div>
+        <div class="rate-row">
+          <span class="rate-label">Daily Session — Regular</span>
+          <span class="rate-price">₱90 <small>/ visit</small></span>
+        </div>
+        <div class="rate-row">
+          <span class="rate-label">Daily Session — Student</span>
+          <span class="rate-price">₱80 <small>/ visit</small></span>
+        </div>
       </div>
     </div>
-    <p style="text-align:center; color:#6b5f56; font-size:13px; margin-top:24px;">Prices shown are placeholders — update to match actual gym pricing.</p>
+
+    <div class="plans-cta">
+      <a href="#contact" class="btn-primary">Get Started</a>
+    </div>
   </div>
 </section>
 
@@ -233,11 +263,11 @@
       <div>Gym photo 1</div>
       <div>Gym photo 2</div>
       <div>Gym photo 3</div>
-      <div>Gym photo 4</div>
-      <div>Gym photo 5</div>
-      <div>Gym photo 6</div>
+      <div>Community photo 1</div>
+      <div>Community photo 2</div>
+      <div>Community photo 3</div>
     </div>
-    <p style="text-align:center; color:#6b5f56; font-size:13px; margin-top:24px;">Replace these placeholders with real gym photos.</p>
+    <p style="text-align:center; color:#6b5f56; font-size:13px; margin-top:24px;">Replace these placeholders with real gym and community photos — see instructions below.</p>
   </div>
 </section>
 
@@ -249,15 +279,15 @@
       <div>
         <div class="contact-item">
           <h4>Address</h4>
-          <p>[Gym address here] — Batangas City, Philippines</p>
+          <p>41 P. Burgos St., Brgy. 9, 4th Floor Llana Building<br>Batangas City, Philippines, 4200</p>
         </div>
         <div class="contact-item">
           <h4>Hours</h4>
-          <p>Mon–Sat: 6:00 AM – 10:00 PM<br>Sun: 8:00 AM – 6:00 PM</p>
+          <p>Mon–Sat: 7:00 AM – 12:00 AM<br>Sun: 8:00 AM – 12:00 AM</p>
         </div>
         <div class="contact-item">
           <h4>Contact</h4>
-          <p>[Phone number] &middot; [Facebook page / email]</p>
+          <p>facebook.com/thebodystudiofitnessgym</p>
         </div>
       </div>
       <div class="map-placeholder">Map / location embed goes here</div>
